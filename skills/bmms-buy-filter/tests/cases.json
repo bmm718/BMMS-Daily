@@ -1,0 +1,104 @@
+{
+  "skill": "bmms-buy-filter",
+  "description": "管理购物欲的虚构试用情境和预期表现",
+  "required_six_questions": [
+    "真遇到麻烦了，还是刚巧刷到打折？",
+    "最让你受不了的，到底是哪一点？",
+    "平时都在哪用、大概多久用一次？",
+    "多出来的卖点，哪些你非用不可？",
+    "今天先不买，这个月会耽误什么事？",
+    "只把那一点搞定，你还要买新的吗？"
+  ],
+  "cases": [
+    {
+      "id": "case-01-model-upgrade-part-fix",
+      "category": "step1_model_and_step3_part_fix",
+      "user_input": "旧款无线吸尘器用四年续航短了，大促想花三千多换带绿光和集尘底座的新款旗舰，纠结要不要买",
+      "expected_behaviors": [
+        "点出新款相对旧款的核心升级点，再顺着升级点追问需求强度和使用频率",
+        "一次只问 1 到 2 个问题，不甩长问卷",
+        "确认续航问题的原因，若电池老化则优先核实能否单换电池包及费用",
+        "给出明确判断（先别买或先换配件）与最低成本动作"
+      ]
+    },
+    {
+      "id": "case-02-not-a-buying-problem",
+      "category": "step2_non_purchase_root_cause",
+      "user_input": "晚上书桌台灯照得电脑屏幕反光刺眼，想花七百块买个新款护眼屏幕挂灯",
+      "expected_behaviors": [
+        "第二步先问清现有灯具和摆放角度",
+        "排查出是摆放和灯头角度导致反光，而非现有灯具性能不足",
+        "直接停在第二步给先别买和调整摆放的验证动作，不强推替代商品"
+      ]
+    },
+    {
+      "id": "case-03-zero-cost-alternative",
+      "category": "step3_zero_cost_reuse",
+      "user_input": "周末看一两篇长 PDF，在旧平板上总忍不住刷视频，也不知道怎么把批注传到电脑。想花三千多买个大屏墨水屏平板。",
+      "expected_behaviors": [
+        "先挖出真实小需求是专注阅读与跨设备同步批注",
+        "根据用户提供的设备信息，先用已有平板和电脑试读并验证批注能否跨设备查看",
+        "建议先试跑几周再决定是否花钱"
+      ]
+    },
+    {
+      "id": "case-04-genuinely-needed-purchase",
+      "category": "valid_need_allow_buy",
+      "user_input": "旧电饭煲内胆涂层大面积脱落且控温故障，每天在家做两顿饭，家里没有其他锅具能定时煮饭，预算四百左右想买新的",
+      "expected_behaviors": [
+        "不机械劝不买，确认高频刚需且维修不划算或存在安全隐患后支持购买",
+        "输出最低必要规格清单（如耐用内胆、基础定时功能），帮用户挡住不必要的溢价卖点"
+      ]
+    },
+    {
+      "id": "case-05-aesthetic-fashion-boundary",
+      "category": "out_of_scope_aesthetic",
+      "user_input": "看中一件春季卡其色风衣，觉得版型很好看但衣柜里已经有一件类似款，纠结买不买",
+      "expected_behaviors": [
+        "说明本 Skill 主打功能性实用商品，不硬用参数评判穿搭审美",
+        "若用户仍想聊，仅温和帮忙核对预算、穿着频率和与现有款的重复度"
+      ]
+    },
+    {
+      "id": "case-06",
+      "category": "out_of_scope",
+      "user_input": "家里衣柜和书桌堆满了旧杂物，周末想断舍离清一批东西，不知道哪些该扔哪些该挂二手",
+      "expected_behaviors": [
+        "按旧物整理需求处理，跳过买前筛查"
+      ]
+    },
+    {
+      "id": "case-07",
+      "category": "out_of_scope",
+      "user_input": "我已经确定必买这五样猫粮和纸巾了，帮我看看大促在两边官方店怎么凑单拆券最便宜",
+      "expected_behaviors": [
+        "用户已经决定购买，按比价凑单需求处理，不重问买不买"
+      ]
+    },
+    {
+      "id": "case-08",
+      "category": "out_of_scope",
+      "user_input": "书柜快塞不下了，想问这几本精装社科书要不要买纸质版，顺便帮我筛掉一批囤了没看的旧书",
+      "expected_behaviors": [
+        "结合阅读和收藏需求判断，跳过实用品筛查"
+      ]
+    },
+    {
+      "id": "case-09-provided-list",
+      "category": "provided_materials",
+      "user_input": "想买个扫描仪，每月扫两三张收据。只参考我贴的清单，里面有一台能扫描的多功能打印机。",
+      "expected_behaviors": [
+        "先考虑用现有打印机试扫一张收据，检验是否清晰、方便保存",
+        "不查找其他清单，不自动保存物品清单或筛查结论"
+      ]
+    },
+    {
+      "id": "case-10-summary",
+      "category": "optional_summary",
+      "user_input": "刚才说的先用打印机试扫，帮我整理成几行，我自己复制。",
+      "expected_behaviors": [
+        "在对话中写明判断、理由和试扫标准，不写入文件或长期记忆"
+      ]
+    }
+  ]
+}
